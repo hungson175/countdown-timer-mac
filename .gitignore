@@ -1,0 +1,20 @@
+# Build output
+.build/
+DerivedData/
+*.o
+*.swiftmodule
+
+# Xcode user state
+xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Personal notes (not for publishing)
+current_prompt.md
+
+# Backups
+*.bak
