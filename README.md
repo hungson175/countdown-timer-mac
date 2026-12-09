@@ -42,17 +42,17 @@ Just type digits — the timer groups them from the right, exactly like Google's
 | `130`    | `1:30`  | 1 min 30 sec          |
 | `500`    | `5:00`  | 5 minutes             |
 | `1000`   | `10:00` | 10 minutes            |
+| `9000`   | `90:00` | 90 minutes            |
 | `10000`  | `1:00:00` | 1 hour              |
 | `123456` | `12:34:56` | 12 h 34 m 56 s     |
 
-Press **Return** to set it, then click ▶ to start. Maximum is **23:59:59**.
+Press **Return** to start the countdown. Maximum is **23:59:59**.
 
 ## Usage
 
-1. Type a time (or click one of the recent presets).
-2. Press **Return** to set it.
-3. Click **▶** to start; **⏸** to pause; **↺** to reset.
-4. When it hits zero you get a sound + a notification. Change the sound under
+1. Type a time and press **Return**, or choose a recent preset and click **▶**.
+2. Click **⏸** to pause, **▶** to resume, or **↺** to reset.
+3. When it hits zero you get a sound + a notification. Change the sound under
    **Alarm** in the menu bar.
 
 ## Build from source

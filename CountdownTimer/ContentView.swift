@@ -99,7 +99,7 @@ struct ContentView: View {
                 .foregroundColor(showError ? .red : .primary)
                 .focused($inputFocused)
                 .onChange(of: inputText) { _ in reformatInput() }
-                .onSubmit { parseAndSetTime() }
+                .onSubmit { submitTime() }
                 Rectangle()
                     .fill(showError ? Color.red.opacity(0.6) : Color.gray.opacity(0.25))
                     .frame(height: 1)
@@ -165,7 +165,9 @@ struct ContentView: View {
         }
     }
 
-    private func parseAndSetTime() {
+    private func submitTime() {
+        guard timerManager.state == .idle || timerManager.state == .completed else { return }
+
         let digits = inputText.filter { $0.isNumber }
 
         guard !digits.isEmpty else {
@@ -176,6 +178,7 @@ struct ContentView: View {
         if let duration = parser.parse(digits) {
             if duration > 0 {
                 timerManager.setTime(duration)
+                timerManager.start()
                 showError = false
                 inputText = ""
             } else {

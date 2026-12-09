@@ -16,6 +16,7 @@ let package = Package(
         .executableTarget(
             name: "CountdownTimer",
             path: ".",
+            exclude: ["Tests"],
             sources: [
                 "CountdownTimerApp.swift",
                 "ContentView.swift",
@@ -24,6 +25,11 @@ let package = Package(
                 "TimerPersistence.swift"
             ],
             resources: [.process("Assets.xcassets")]
+        ),
+        .testTarget(
+            name: "CountdownTimerTests",
+            dependencies: ["CountdownTimer"],
+            path: "Tests"
         )
     ]
 )

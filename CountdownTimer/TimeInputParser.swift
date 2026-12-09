@@ -35,7 +35,7 @@ class GoogleStyleParser: TimeInputParser {
             // 1-2 digits: all seconds
             seconds = value
         } else if digitCount <= 4 {
-            // 3-4 digits: last 2 are seconds, rest are minutes
+            // 3-4 digits: last 2 are seconds, rest are total minutes (up to 99).
             seconds = value % 100
             minutes = value / 100
         } else {
@@ -43,10 +43,10 @@ class GoogleStyleParser: TimeInputParser {
             seconds = value % 100
             minutes = (value / 100) % 100
             hours = value / 10000
+            guard minutes < 60, hours <= 23 else { return nil }
         }
 
-        // Validate ranges — maximum accepted timer is 23:59:59.
-        guard seconds < 60, minutes < 60, hours <= 23 else { return nil }
+        guard seconds < 60 else { return nil }
 
         return TimeInterval(hours * 3600 + minutes * 60 + seconds)
     }
